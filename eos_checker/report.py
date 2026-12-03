@@ -19,6 +19,7 @@ SECTION_RGB = {
     "IV": (0.71, 0.89, 0.89),   # aqua
     "V": (0.85, 0.79, 0.97),    # lavender
     "VI": (0.77, 0.92, 0.78),   # mint
+    "X": (0.99, 0.86, 0.72),    # apricot: house rules, not from the book
 }
 _DEFAULT_RGB = (0.86, 0.87, 0.89)
 

@@ -39,6 +39,7 @@ meta:
     IV: { en: A Few Matters of Form, zh: 格式问题 }
     V: { en: Words and Expressions Commonly Misused, zh: 常被误用的词语 }
     VI: { en: Spelling, zh: 拼写 }
+    X: { en: "House rules (not from the book)", zh: 附加规则（原书之外） }
 
 rules:
 
@@ -2188,3 +2189,60 @@ rules:
     - pattern: '\b(?:anyone|everyone|someone)\b'
       action: report
       suggestion: any one / every one / some one
+
+# =============================================================================
+# X. HOUSE RULES - not from Strunk; added for technical papers
+# =============================================================================
+
+- id: X-captions
+  ref: House rule
+  section: X
+  title: A figure or table caption must be understandable without looking at the figure or table.
+  name_zh: 图表标题要能脱离图表读懂
+  severity: medium
+  status: active
+  scope: sentence
+  item_context: paragraph
+  description: >-
+    Many readers read the captions before the text, and some read only the captions.
+    A caption must therefore stand alone: it says what the figure or table shows
+    (what was measured or drawn, on what, under which conditions) and explains every
+    element it mentions - panels, colours, line styles, markers, symbols,
+    abbreviations, column or axis names, units. A reader who cannot see the figure
+    or table should still know, from the caption alone, what is in it and how to
+    read it.
+  violations:
+    - "The caption is a bare title: it names the figure or table (\"Results.\", \"Overview of the method.\", \"Comparison with baselines.\") without saying what is shown."
+    - "The caption points at something only the eye can resolve - a colour, a line style, a marker, an arrow, a panel letter, \"left\" / \"right\" / \"top\" / \"bottom\" - without saying what that element stands for."
+    - "The caption uses a symbol, an abbreviation, or a column or axis name that the caption itself does not explain."
+    - "The caption gives no way to read the numbers or curves: what quantity they are, in what unit, on which data or how many trials, or whether higher or lower is better."
+  not_violations:
+    - A long caption that explains each panel, colour, symbol and abbreviation it mentions.
+    - Units and abbreviations in general use (%, s, m/s, RGB, 3D) and names the caption itself has just introduced.
+    - "An abbreviation or a block / panel name that the caption goes on to explain, in whatever form (\"prev.: of the launches that would cause harm, those the method prevented\"; \"upper block: ...\")."
+    - Sending the reader to a section or an equation for details AFTER the caption has said what is shown.
+    - A sentence of the running text that merely mentions a figure or table ("Fig. 2 shows ...") - that is not a caption.
+  examples:
+    - bad: "Fig. 3. Results on the test set."
+      good: "Fig. 3. Share of test launches (40 per scenario) in which each method prevented the fall; bars are methods, error bars 95% intervals."
+    - bad: "Table II. Ablation study."
+      good: "Table II. Hazards prevented, out of 61, when one component of the method is removed (rows); the full method is the first row."
+    - bad: "Fig. 1. Overview. Blue: ours. Red: baseline."
+      good: "Fig. 1. The pipeline from camera image to arm command. Blue boxes are the stages this paper adds; red boxes are the baseline's."
+  verify_note: >-
+    Here the ITEM is the label that opens a figure or table caption; judge the WHOLE
+    caption, which is given as the context paragraph (a table's caption may be set in
+    capitals). Imagine the figure or table itself is hidden. In "quote", copy the
+    words of the caption that a reader could not understand, or the label if the whole
+    caption is too bare. In "suggestion", say in one sentence what the caption should
+    add - do not rewrite the caption.
+  think_fields:
+    shows: in a few words, what the caption says the figure or table shows ("nothing" if it only gives a title)
+    unexplained: the elements the caption mentions without explaining them (colours, panels, symbols, abbreviations, column names), or "none"
+    stands_alone: true if a reader who cannot see the figure or table would understand from the caption alone what it shows and what everything it mentions means; otherwise false
+  require_false: [stands_alone]
+  triggers:
+    - pattern: '^(?:Fig(?:ure|\.)?|FIG(?:URE|\.)?)\s*\d+[a-z]?\s*[.:]|^(?:Table|TABLE)\s+(?:\d+|[IVXLC]+)\s*[.:]|^TABLE\s+(?:\d+|[IVXLC]+)\s+[A-Z]'
+      case_sensitive: true
+      first_sentence_only: true
+      action: verify

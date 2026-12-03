@@ -98,6 +98,7 @@ The book (Project Gutenberg #37134) has six chapters, which became 91 rules:
 | IV A Few Matters of Form | 6 | Numerals, punctuation with parentheses, quotations, references, line-end word division (one rule, on heading format, can't be judged from PDF text and is not run) |
 | V Words and Expressions Commonly Misused | 63 | One agent per entry: all right, different than, due to, etc., less/fewer, like/as, while, whom ... |
 | VI Spelling | 4 | The book's list of commonly misspelled words (plus common misspellings), consonant doubling, to-day and others |
+| X House rules (not from the book) | 1 | Figure and table captions must be understandable without the figure or table: a pattern finds each caption, the model then judges whether it says what is shown and explains the colours, panels, symbols and abbreviations it mentions |
 
 Each rule's YAML entry has the meaning of the rule (`description`), numbered violation types (`violations`), cases that explicitly do not count (`not_violations`, including every exception the book gives), the book's right and wrong examples (`examples`), and regex triggers (`triggers`).
 

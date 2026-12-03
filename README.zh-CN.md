@@ -91,6 +91,7 @@ PDF ──► document.py   提取文字和每个字符的坐标；去页眉页�
 | IV 格式问题 | 6 | 数字、括号标点、引文、引用出处、行末断词（标题格式 1 条无法从 PDF 文字判断，不运行） |
 | V 常被误用的词语 | 63 | 每个词条一个 agent：all right、different than、due to、etc.、less/fewer、like/as、while、whom …… |
 | VI 拼写 | 4 | 原书易错词表（加常见错法）、双写辅音、to-day 等 |
+| X 附加规则（原书之外） | 1 | 图表标题要能脱离图表读懂：先用正则找出图表标题，再让模型判断它是否说明了图表内容、是否解释了自己提到的颜色、分图、符号和缩写 |
 
 每条规则的 YAML 里有：原书规则的意思（`description`）、编号的“违规类型”（`violations`）、明确“不算违规”的情况（`not_violations`，原书里的例外都写进去了）、原书的正误例句（`examples`）、正则触发器（`triggers`）。
 
